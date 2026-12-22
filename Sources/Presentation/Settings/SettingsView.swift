@@ -57,7 +57,8 @@ public struct SettingsView: View {
                         Button {
                             selectedBoss = boss
                         } label: {
-                            HStack {
+                            HStack(spacing: 10) {
+                                BossAvatar(boss: boss, size: 28, cornerRadius: 6)
                                 Text(verbatim: boss.name)
                                     .foregroundStyle(.primary)
                                 Spacer()

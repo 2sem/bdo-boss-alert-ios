@@ -80,7 +80,7 @@ let project = Project(
         ),
         framework("Domain"),
         framework("Data", dependencies: [.target(name: "Domain")]),
-        framework("Presentation", dependencies: [.target(name: "Domain")]),
+        framework("Presentation", dependencies: [.target(name: "Domain")], resources: ["Resources/Presentation/**"]),
         unitTests("DomainTests", testing: "Domain"),
         unitTests("DataTests", testing: "Data"),
     ],
