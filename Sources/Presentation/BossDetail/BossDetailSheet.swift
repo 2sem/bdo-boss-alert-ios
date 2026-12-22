@@ -58,22 +58,9 @@ public struct BossDetailSheet: View {
     }
 
     private var bossInfoSection: some View {
-        Section("우두머리 정보") {
-            HStack(spacing: 12) {
-                Image(systemName: BossStyle.symbolName(for: boss))
-                    .font(.title2)
-                    .foregroundStyle(BossStyle.color(for: boss))
-                    .frame(width: 40, height: 40)
-                    .background(BossStyle.color(for: boss).opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: "\(boss.fullName) (\(boss.englishName))")
-                        .font(.headline)
-                    Text(verbatim: "\(boss.location.territory) · \(boss.location.name)")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            }
+        Section {
+            BossBanner(boss: boss)
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
 
             Label {
                 Text(verbatim: boss.location.detailHint)

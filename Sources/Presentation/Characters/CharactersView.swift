@@ -34,13 +34,7 @@ public struct CharactersView: View {
                             editingLocation = location
                         } label: {
                             HStack(spacing: 12) {
-                                Image(systemName: BossStyle.symbolName(for: location.boss))
-                                    .foregroundStyle(BossStyle.color(for: location.boss))
-                                    .frame(width: 32, height: 32)
-                                    .background(
-                                        BossStyle.color(for: location.boss).opacity(0.14),
-                                        in: RoundedRectangle(cornerRadius: 8)
-                                    )
+                                BossAvatar(boss: location.boss, size: 44, cornerRadius: 10)
 
                                 VStack(alignment: .leading, spacing: 2) {
                                     HStack(spacing: 6) {

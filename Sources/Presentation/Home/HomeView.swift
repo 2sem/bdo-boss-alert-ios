@@ -144,7 +144,8 @@ public struct HomeView: View {
                 Button {
                     selectedBoss = item.boss
                 } label: {
-                    HStack {
+                    HStack(spacing: 10) {
+                        BossAvatar(boss: item.boss, size: 42, cornerRadius: 10)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: item.boss.name)
                                 .font(.headline)
@@ -197,11 +198,8 @@ public struct HomeView: View {
                     Button {
                         selectedBoss = boss
                     } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: BossStyle.symbolName(for: boss))
-                                .foregroundStyle(BossStyle.color(for: boss))
-                                .frame(width: 28, height: 28)
-                                .background(BossStyle.color(for: boss).opacity(0.15), in: RoundedRectangle(cornerRadius: 8))
+                        HStack(spacing: 12) {
+                            BossAvatar(boss: boss, size: 46, cornerRadius: 10)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {

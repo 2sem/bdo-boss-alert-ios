@@ -13,10 +13,8 @@ public struct BossPill: View {
     }
 
     public var body: some View {
-        HStack(spacing: 6) {
-            Image(systemName: BossStyle.symbolName(for: boss))
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(BossStyle.color(for: boss))
+        HStack(spacing: 8) {
+            BossAvatar(boss: boss, size: 30, cornerRadius: 7)
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 4) {
                     Text(verbatim: boss.name)

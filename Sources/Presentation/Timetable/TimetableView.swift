@@ -97,7 +97,8 @@ public struct TimetableView: View {
                                 Button {
                                     selectedBoss = boss
                                 } label: {
-                                    HStack {
+                                    HStack(spacing: 10) {
+                                        BossAvatar(boss: boss, size: 40, cornerRadius: 9)
                                         VStack(alignment: .leading, spacing: 2) {
                                             HStack(spacing: 6) {
                                                 Text(verbatim: boss.name)
