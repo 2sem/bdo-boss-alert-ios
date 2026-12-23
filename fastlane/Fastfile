@@ -1,0 +1,98 @@
+ENV["FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT"] = "120"
+
+platform :ios do
+  APP_TARGET = "BossBell"
+  XCODEPROJ = "./BossBell.xcodeproj"
+
+  # Lane code runs inside fastlane/, actions run from the repo root.
+  REPO_ROOT = ENV["GITHUB_WORKSPACE"] || File.expand_path(File.exist?("Fastfile") ? ".." : ".")
+
+  def api_key_path
+    ENV["IOS_KEY_PATH"]
+  end
+
+  def app_store_screenshots_path
+    root = File.join(REPO_ROOT, "Output/screenshots")
+    FileUtils.rm_rf(root)
+    FileUtils.mkdir_p(File.join(root, "ko"))
+    pngs = Dir[File.join(REPO_ROOT, "docs/app-store-screenshots/iphone-6.9/*.png")].sort
+    FileUtils.cp(pngs, File.join(root, "ko")) unless pngs.empty?
+    root
+  end
+
+  def install_signing
+    create_keychain(
+      name: ENV["IOS_KEYCHAIN"],
+      password: ENV["IOS_KEYCHAIN_PWD"],
+      default_keychain: true,
+      unlock: true,
+      timeout: 3600,
+      lock_when_sleeps: true
+    )
+
+    import_certificate(
+      certificate_path: ENV["IOS_CERT_PATH"],
+      certificate_password: ENV["IOS_CERT_PWD"],
+      keychain_name: ENV["IOS_KEYCHAIN"],
+      keychain_password: ENV["IOS_KEYCHAIN_PWD"]
+    )
+
+    install_provisioning_profile(path: ENV["IOS_PROFILE_PATH"])
+
+    # Only the app target is signed with the profile; frameworks keep their defaults.
+    update_code_signing_settings(
+      path: XCODEPROJ,
+      targets: [APP_TARGET],
+      build_configurations: ["Release"],
+      use_automatic_signing: false,
+      team_id: ENV["APPLE_TEAM_ID"],
+      code_sign_identity: "Apple Distribution",
+      profile_name: ENV["PROFILE_NAME"]
+    )
+  end
+
+  def next_build_number
+    latest = latest_testflight_build_number(
+      api_key_path: api_key_path,
+      app_identifier: ENV["PACKAGE_NAME"] || "com.2sem.bossbell",
+      initial_build_number: 0
+    )
+    latest.to_i + 1
+  end
+
+  lane :setup do
+    install_signing
+    build_number = next_build_number
+    puts "빌드 번호: #{build_number}"
+    File.open(ENV["GITHUB_ENV"], "a") { |f| f.puts("BUILD_NUMBER=#{build_number}") } if ENV["GITHUB_ENV"]
+  end
+
+  lane :upload do
+    app_id = ENV["PACKAGE_NAME"] || "com.2sem.bossbell"
+    if ENV["IS_RELEASING"] == "true"
+      has_screenshots = !Dir[File.join(REPO_ROOT, "docs/app-store-screenshots/iphone-6.9/*.png")].empty?
+      upload_to_app_store(
+        ipa: ENV["IOS_IPA_PATH"],
+        api_key_path: api_key_path,
+        app_identifier: app_id,
+        metadata_path: File.join(REPO_ROOT, "fastlane/metadata"),
+        screenshots_path: has_screenshots ? app_store_screenshots_path : nil,
+        skip_screenshots: !has_screenshots,
+        overwrite_screenshots: has_screenshots,
+        submission_information: { content_rights_contains_third_party_content: false },
+        submit_for_review: true,
+        automatic_release: false,
+        force: true,
+        run_precheck_before_submit: false
+      )
+    else
+      upload_to_testflight(
+        ipa: ENV["IOS_IPA_PATH"],
+        api_key_path: api_key_path,
+        app_identifier: app_id,
+        changelog: ENV["CHANGELOG"] || "1.0.0 초기 빌드",
+        skip_waiting_for_build_processing: true
+      )
+    end
+  end
+end

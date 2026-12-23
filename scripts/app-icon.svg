@@ -1,0 +1,125 @@
+<svg viewBox="0 0 1024 1024" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14101F"/>
+      <stop offset="55%" stop-color="#1A0F1A"/>
+      <stop offset="100%" stop-color="#280D14"/>
+    </linearGradient>
+    <radialGradient id="emberGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#FF5A2A" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#B8251E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#14101F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldAura" cx="50%" cy="42%" r="34%">
+      <stop offset="0%" stop-color="#FFE08A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFE08A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldMain" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="28%" stop-color="#F5C35C"/>
+      <stop offset="68%" stop-color="#C88A24"/>
+      <stop offset="100%" stop-color="#8A5610"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A6214"/>
+      <stop offset="30%" stop-color="#FDE394"/>
+      <stop offset="50%" stop-color="#FFF6CE"/>
+      <stop offset="72%" stop-color="#E2A43A"/>
+      <stop offset="100%" stop-color="#7E4C0E"/>
+    </linearGradient>
+    <linearGradient id="crimsonGem" x1="25%" y1="15%" x2="75%" y2="90%">
+      <stop offset="0%" stop-color="#FF7A59"/>
+      <stop offset="40%" stop-color="#E02424"/>
+      <stop offset="100%" stop-color="#6B0A0E"/>
+    </linearGradient>
+    <linearGradient id="hornGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A3B52"/>
+      <stop offset="100%" stop-color="#1E1524"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="gemGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#emberGlow)"/>
+  <rect width="1024" height="1024" fill="url(#goldAura)"/>
+
+  <!-- Subtle dark-fantasy compass ring -->
+  <circle cx="512" cy="512" r="392" fill="none" stroke="#F5C35C" stroke-opacity="0.14" stroke-width="4"/>
+  <circle cx="512" cy="512" r="368" fill="none" stroke="#FF5A2A" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="10 14"/>
+
+  <!-- Sound wave arcs (left & right) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 218 410 A 295 295 0 0 0 218 614" stroke="#F5C35C" stroke-opacity="0.55" stroke-width="14"/>
+    <path d="M 156 355 A 365 365 0 0 0 156 669" stroke="#FF6B3D" stroke-opacity="0.32" stroke-width="12"/>
+    <path d="M 806 410 A 295 295 0 0 1 806 614" stroke="#F5C35C" stroke-opacity="0.55" stroke-width="14"/>
+    <path d="M 868 355 A 365 365 0 0 1 868 669" stroke="#FF6B3D" stroke-opacity="0.32" stroke-width="12"/>
+  </g>
+
+  <!-- Boss Horns Crest behind Bell Crown -->
+  <g filter="url(#dropShadow)">
+    <path d="M 432 252 C 335 230, 265 170, 246 112 C 296 154, 360 182, 456 202 Z" fill="url(#goldMain)" opacity="0.9"/>
+    <path d="M 592 252 C 689 230, 759 170, 778 112 C 728 154, 664 182, 568 202 Z" fill="url(#goldMain)" opacity="0.9"/>
+  </g>
+
+  <!-- Main Golden War Bell -->
+  <g filter="url(#dropShadow)">
+    <!-- Top ring / handle -->
+    <circle cx="512" cy="196" r="46" fill="none" stroke="url(#goldMain)" stroke-width="26"/>
+
+    <!-- Bell body -->
+    <path d="
+      M 512 224
+      C 386 224, 326 322, 314 452
+      C 305 550, 276 626, 224 678
+      C 210 692, 218 724, 242 724
+      L 782 724
+      C 806 724, 814 692, 800 678
+      C 748 626, 719 550, 710 452
+      C 698 322, 638 224, 512 224 Z"
+      fill="url(#goldMain)"/>
+
+    <!-- Specular highlight on left shoulder -->
+    <path d="
+      M 454 268
+      C 384 294, 356 376, 344 480
+      C 338 532, 320 594, 286 646"
+      fill="none" stroke="#FFF9DE" stroke-opacity="0.58" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Ornamental band near bottom rim -->
+    <path d="M 284 636 L 740 636" stroke="#7A480B" stroke-opacity="0.55" stroke-width="10"/>
+    <rect x="218" y="684" width="588" height="42" rx="21" fill="url(#goldRim)"/>
+
+    <!-- Dark-fantasy diamond crest in center of bell -->
+    <path d="M 512 362 L 580 462 L 512 562 L 444 462 Z" fill="#1A0E18" stroke="#FFF0B0" stroke-width="8"/>
+    <path d="M 512 394 L 556 462 L 512 530 L 468 462 Z" fill="url(#crimsonGem)" filter="url(#gemGlow)"/>
+    <!-- Inner bright slit -->
+    <path d="M 512 418 L 526 462 L 512 506 L 498 462 Z" fill="#FFF3D6" opacity="0.88"/>
+  </g>
+
+  <!-- Glowing Crimson Clapper -->
+  <g filter="url(#dropShadow)">
+    <path d="M 440 724 A 72 72 0 0 0 584 724 Z" fill="#3B1D0A"/>
+    <circle cx="512" cy="792" r="58" fill="url(#crimsonGem)" filter="url(#gemGlow)"/>
+    <circle cx="494" cy="774" r="16" fill="#FFD1B8" opacity="0.65"/>
+  </g>
+
+  <!-- Subtle ember sparks -->
+  <g fill="#FFAE52" opacity="0.65">
+    <circle cx="290" cy="285" r="7"/>
+    <circle cx="748" cy="292" r="6"/>
+    <circle cx="255" cy="788" r="5"/>
+    <circle cx="776" cy="774" r="6"/>
+    <circle cx="670" cy="832" r="4"/>
+    <circle cx="348" cy="842" r="4"/>
+  </g>
+</svg>
